@@ -133,4 +133,14 @@
                        (name c) lr (double learned-bits) (double episodes)
                        (if (>= (long median-half-life) (long cap))
                          (str "> " cap) (str median-half-life))))))
+  (println)
+  (println "Plateau vs how sharply renewal tracks vehicle success (vehicle weight f^k; wear 0.08, 100000 rounds)")
+  (println "| learning |    k | bits learned | median half-life (rounds) |")
+  (println "|----------|------|--------------|---------------------------|")
+  (doseq [k [8 32 128 512]]
+    (let [{:keys [learned-bits median-half-life cap]}
+          (summarize :recipe (assoc defaults :sigma-wear 0.08 :learn-rounds 100000 :k k))]
+      (println (format "| recipe   | %4d | %12.1f | %25s |" k (double learned-bits)
+                       (if (>= (long median-half-life) (long cap))
+                         (str "> " cap) (str median-half-life))))))
   (shutdown-agents))
