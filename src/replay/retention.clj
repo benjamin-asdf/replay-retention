@@ -32,11 +32,11 @@
   {:L 64 :learn-rounds 3000 :retain-cap 200000 :lineages 40
    :sigma-wear 0.12 :sigma-vehicle 0.002 :seed 42})
 
-(defn- gauss ^double [^SplittableRandom rng]
+(defn gauss ^double [^SplittableRandom rng]
   (let [u1 (max 1e-300 (.nextDouble rng)) u2 (.nextDouble rng)]
     (* (Math/sqrt (* -2.0 (Math/log u1))) (Math/cos (* 2.0 Math/PI u2)))))
 
-(defn- match-fraction ^double [^doubles v ^booleans env]
+(defn match-fraction ^double [^doubles v ^booleans env]
   (let [n (alength v)]
     (loop [i 0 hits 0]
       (if (= i n)
@@ -58,7 +58,7 @@
 
 (defn- flipped ^double [^double x] (if (> x 0.5) 0.0 1.0))
 
-(defn- learn!
+(defn learn!
   "Phase 1. Mutates v."
   [condition ^doubles v ^booleans env ^SplittableRandom rng
    {:keys [learn-rounds sigma-wear sigma-vehicle]}]
@@ -76,7 +76,7 @@
                          (+ fp (* sv (gauss rng))))
               (aset v pos old))))))))         ;; rival lost, parent stays
 
-(defn- half-life
+(defn half-life
   "Phase 2: rounds of wear + renewal until knowledge falls below half of k0.
   Returns retain-cap when it never does within the cap."
   [condition ^doubles v ^booleans env ^SplittableRandom rng k0
@@ -89,7 +89,7 @@
         (< (knowledge-bits (match-fraction v env) L) (/ (double k0) 2.0)) r
         :else (do (wear-and-renew! v rng sw digital?) (recur (inc r)))))))
 
-(defn- median [xs] (let [s (vec (sort xs))] (nth s (quot (count s) 2))))
+(defn median [xs] (let [s (vec (sort xs))] (nth s (quot (count s) 2))))
 
 (defn summarize [condition opts]
   (let [{:keys [L lineages seed]} opts
