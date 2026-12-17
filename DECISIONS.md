@@ -21,7 +21,7 @@ The same plan came with a simulation comparing path evolution against a genetic 
 
 ## 4. Version 1: the retention test
 
-The first condition can be measured directly: learn under selection, then stop selection and count how long the knowledge lasts on wear and renewal alone, in bits. Result (`replay.retention`): with a digital Σ, retention grows without bound as the substrate gets more accurate. Without one (fire), it does not improve with accuracy and is set by how long the lineage learned. Variation without a rival learns nothing.
+The first condition can be measured directly: learn under selection, then stop selection and count how long what was found lasts on wear and renewal alone, in bits. What is found is only *candidate knowledge*; it counts as knowledge once it keeps itself instantiated. Result (`replay.retention`): with a digital Σ, retention grows without bound as the substrate gets more accurate. Without one (fire), it does not improve with accuracy and is set by how long the lineage learned. Variation without a rival learns nothing.
 
 ## 5. The referee problem
 

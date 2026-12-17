@@ -116,13 +116,13 @@
 (defn -main [& _]
   (println "L =" (:L defaults) "digits (max 64 bits),"
            (:learn-rounds defaults) "learning rounds," (:lineages defaults) "lineages per row")
-  (println "| renewal  | wear  | bits learned | median half-life after selection stops (rounds) |")
+  (println "| renewal  | wear  | bits found | median half-life after selection stops (rounds) |")
   (println "|----------|-------|--------------|------------------------------------------------|")
   (doseq [sw [0.08 0.10 0.12 0.15 0.20] c [:recipe :fire :inplace]]
     (println (fmt (summarize c (assoc defaults :sigma-wear sw)))))
   (println)
   (println "Fire: half-life vs learning time (wear 0.12)")
-  (println "| renewal  | wear  | learning rounds | bits learned | median half-life (rounds) |")
+  (println "| renewal  | wear  | learning rounds | bits found | median half-life (rounds) |")
   (println "|----------|-------|-----------------|--------------|---------------------------|")
   (doseq [lr [750 3000 12000]]
     (let [{:keys [learned-bits median-half-life]}

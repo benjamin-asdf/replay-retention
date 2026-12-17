@@ -17,12 +17,12 @@ Three conditions:
 | `fire` | no Σ: values are re-instantiated as they are, nothing snaps back | branching, parent and variant coexist |
 | `inplace` | digital | the only instance is overwritten, no rival to compare |
 
-Knowledge is measured in bits, L · (1 − H(f)): f is the fraction of digits that match the environment and H is the binary entropy. 0 bits means chance, 64 bits a full match. Each row covers 40 lineages: bits learned is the mean, half-life the median.
+What a lineage finds is measured in bits, L · (1 − H(f)): f is the fraction of digits that match the environment and H is the binary entropy. 0 bits means chance, 64 bits a full match. This is *candidate knowledge*: it becomes knowledge only if it keeps itself instantiated after selection stops, which is what the half-life measures. Each row covers 40 lineages: bits found is the mean, half-life the median.
 
 ## Results
 
 ```
-| renewal  | wear  | bits learned | median half-life after selection stops (rounds) |
+| renewal  | wear  | bits found | median half-life after selection stops (rounds) |
 |----------|-------|--------------|------------------------------------------------|
 | recipe   |  0.08 |   64.0 | > 200000 |
 | fire     |  0.08 |   49.8 | 438 |
@@ -41,7 +41,7 @@ Knowledge is measured in bits, L · (1 − H(f)): f is the fraction of digits th
 | inplace  |  0.20 |    0.8 | 0 |
 
 Fire: half-life vs learning time (wear 0.12)
-| renewal  | wear  | learning rounds | bits learned | median half-life (rounds) |
+| renewal  | wear  | learning rounds | bits found | median half-life (rounds) |
 |----------|-------|-----------------|--------------|---------------------------|
 | fire     |  0.12 |             750 |         37.1 |                       133 |
 | fire     |  0.12 |            3000 |         46.7 |                       452 |
@@ -50,7 +50,7 @@ Fire: half-life vs learning time (wear 0.12)
 
 What this shows:
 
-1. **With a digital Σ, retention grows without bound as wear falls**: 28 → 382 → 9,876 → more than 200,000 rounds. Fire's retention does not improve with a more accurate substrate (377–455 rounds). It is set by how long the lineage learned (133 → 452 → 1,136 rounds).
+1. **With a digital Σ, retention grows without bound as wear falls**: 28 → 382 → 9,876 → more than 200,000 rounds. Fire's retention does not improve with a more accurate substrate (377–455 rounds). It is set by how long the lineage searched (133 → 452 → 1,136 rounds). Fire finds candidate knowledge but never turns it into knowledge.
 2. **Without a rival there is no knowledge to keep.** In-place variation learns under one bit out of 64.
 3. **Digital renewal has an error threshold.** At wear 0.20, snapping back fixes errors in, and the recipe keeps its knowledge for a shorter time than fire.
 
@@ -69,7 +69,7 @@ Conditions: `referee` (version 1 learning, for reference); `absolute` (each alte
 
 ```
 L = 64 digits, 30000 learning rounds, 40 lineages per row; vehicle success f^ 8 , alternative gone after 5 rounds without renewal
-| learning | wear  | bits learned | episodes | lost | median half-life after selection stops (rounds) |
+| learning | wear  | bits found | episodes | lost | median half-life after selection stops (rounds) |
 |----------|-------|--------------|----------|------|------------------------------------------------|
 | referee  |  0.08 |   64.0 |        0 |      0 | > 200000 |
 | absolute |  0.08 |    0.7 |     4994 |   4642 | 0 |
@@ -88,7 +88,7 @@ L = 64 digits, 30000 learning rounds, 40 lineages per row; vehicle success f^ 8 
 | blind    |  0.15 |    0.8 |      478 |      0 | 0 |
 
 Growth over learning time (wear 0.08)
-| learning | learning rounds | bits learned | episodes | median half-life (rounds) |
+| learning | learning rounds | bits found | episodes | median half-life (rounds) |
 |----------|-----------------|--------------|----------|---------------------------|
 | recipe   |           30000 |          9.8 |      520 |                  > 200000 |
 | recipe   |          100000 |          8.8 |     1717 |                  > 200000 |
@@ -98,7 +98,7 @@ Growth over learning time (wear 0.08)
 | blind    |          300000 |          0.6 |     4752 |                         0 |
 
 Plateau vs how sharply renewal tracks vehicle success (vehicle weight f^k; wear 0.08, 100000 rounds)
-| learning |    k | bits learned | median half-life (rounds) |
+| learning |    k | bits found | median half-life (rounds) |
 |----------|------|--------------|---------------------------|
 | recipe   |    8 |          8.8 |                  > 200000 |
 | recipe   |   32 |         44.9 |                  > 200000 |

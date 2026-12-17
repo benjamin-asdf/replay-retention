@@ -118,13 +118,13 @@
   (println "L =" (:L defaults) "digits," (:learn-rounds defaults) "learning rounds,"
            (:lineages defaults) "lineages per row; vehicle success f^" (:k defaults)
            ", alternative gone after" (:max-age defaults) "rounds without renewal")
-  (println "| learning | wear  | bits learned | episodes | lost | median half-life after selection stops (rounds) |")
+  (println "| learning | wear  | bits found | episodes | lost | median half-life after selection stops (rounds) |")
   (println "|----------|-------|--------------|----------|------|------------------------------------------------|")
   (doseq [sw [0.08 0.12 0.15] c [:referee :absolute :recipe :fire :blind]]
     (println (fmt (summarize c (assoc defaults :sigma-wear sw)))))
   (println)
   (println "Growth over learning time (wear 0.08)")
-  (println "| learning | learning rounds | bits learned | episodes | median half-life (rounds) |")
+  (println "| learning | learning rounds | bits found | episodes | median half-life (rounds) |")
   (println "|----------|-----------------|--------------|----------|---------------------------|")
   (doseq [c [:recipe :blind] lr [30000 100000 300000]]
     (let [{:keys [learned-bits episodes median-half-life cap]}
@@ -135,7 +135,7 @@
                          (str "> " cap) (str median-half-life))))))
   (println)
   (println "Plateau vs how sharply renewal tracks vehicle success (vehicle weight f^k; wear 0.08, 100000 rounds)")
-  (println "| learning |    k | bits learned | median half-life (rounds) |")
+  (println "| learning |    k | bits found | median half-life (rounds) |")
   (println "|----------|------|--------------|---------------------------|")
   (doseq [k [8 32 128 512]]
     (let [{:keys [learned-bits median-half-life cap]}
